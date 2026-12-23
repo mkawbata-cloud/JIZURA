@@ -1,0 +1,26 @@
+name: Build and Release JIZURA Fork
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Build JIZURA
+        run: python build.py
+      - name: Create zip
+        run: zip -r JIZURA-svp-aligner.zip index.html src/ app/ JIZURA_AE.jsx README.md LICENSE THIRD_PARTY_NOTICES.md
+      - name: Upload to Release Assets
+        uses: softprops/action-gh-release@v2
+        with:
+          files: JIZURA-svp-aligner.zip
